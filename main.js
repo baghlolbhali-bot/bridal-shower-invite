@@ -29,8 +29,8 @@ document.addEventListener('visibilitychange', () => { if (ac && $('music').getAt
 // ---- the opening
 let S, tl, busy = false; const stage = $('stage');
 const unlock = () => { body.classList.remove('shut'); body.classList.add('ready'); ScrollTrigger.refresh() };
-const start = () => { if (body.classList.contains('opened') || !body.classList.contains('loaded')) return; body.classList.add('opened'); navigator.vibrate?.(14); music(true); fx('snap', .16, .5, 2600, 900);
-  if (!S) return unlock(); if (still) { Object.assign(S.P, { flap: 1, slide: 1, lift: 1, bloom: 1 }); S.draw(); return unlock() }
+const start = () => { if (body.classList.contains('opened') || !body.classList.contains('loaded')) return; body.classList.add('opened'); if (!S) return unlock(); navigator.vibrate?.(14); music(true); fx('snap', .16, .5, 2600, 900);
+  if (still) { Object.assign(S.P, { flap: 1, slide: 1, lift: 1, bloom: 1 }); S.draw(); return unlock() }
   busy = true; setTimeout(() => fx('air', .9, .13, 2400, 500), 380); setTimeout(() => fx('air', 1.1, .15, 1500, 350), 1350); setTimeout(chime, 3150);
   tl = gsap.timeline({ onComplete: () => { busy = false } }).to(S.P, { press: 1, duration: .13, ease: 'power2.out' }).to(S.P, { press: 0, duration: .5, ease: 'elastic.out(1,.45)' }).to(S.P, { flap: 1, duration: 1.55, ease: 'none' }, .3).to(S.P, { slide: 1, duration: 1.4, ease: 'power2.inOut' }, 1.2).to(S.P, { lift: 1, duration: 1.75, ease: 'power3.inOut' }, 2.15).to(S.P, { bloom: 1, duration: 3.4, ease: 'none' }, .75).fromTo(S.P, { fall: 0 }, { fall: 9, duration: 9, ease: 'none' }, 2.3); gsap.delayedCall(3.7, unlock) };
 $('tap').onclick = start;
